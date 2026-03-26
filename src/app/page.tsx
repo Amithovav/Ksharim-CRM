@@ -67,7 +67,7 @@ export default async function HomePage() {
             <div className="max-w-2xl text-right">
               <div className="mb-5 w-full rounded-3xl border border-stone-200/70 bg-[#fffdf9]/95 px-5 py-5 shadow-card backdrop-blur-sm md:px-7 md:py-6">
                 <h1 className="text-balance text-3xl font-bold leading-tight text-primary md:text-4xl">
-                  תכנית המנטורינג לנכי צה״ל
+                  תכנית המנטורינג &quot;קשרים&quot; לנכי צה״ל
                 </h1>
                 <p className="mt-3 max-w-xl text-pretty text-sm leading-relaxed text-primary/80 md:text-base">
                   כאן נארגן את הליווי — בקצב אנושי, עם מקום לשיחה ולצמיחה.

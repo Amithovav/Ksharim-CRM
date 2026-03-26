@@ -58,61 +58,72 @@ export default async function MenteePage({ params }: PageProps) {
         <span className="text-primary">{mentee.name}</span>
       </div>
 
-      {/* RTL: עמודה ראשונה = ימין = מנטי; שנייה = שמאל = מנטור */}
-      <div className="grid gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:items-start md:gap-10">
-        <div className="space-y-6">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-            <PhotoUpload
-              entity="mentee"
-              entityId={mentee.id}
-              column="photo_url"
-              currentUrl={mentee.photo_url}
-              label="העלאת תמונה"
-            />
-            <div className="min-w-0 flex-1 text-right">
-              <h1 className="text-3xl font-bold tracking-tight text-primary md:text-4xl">
-                {mentee.name}
-              </h1>
-              <p className="mt-1 text-primary/80">
-                {mentee.age != null ? `גיל ${mentee.age}` : ""}
-                {mentee.city ? ` · ${mentee.city}` : ""}
-              </p>
-              {mentee.desired_job?.trim() && (
-                <p className="mt-3 rounded-2xl border border-stone-100 bg-warm-muted/60 px-4 py-3 text-sm text-primary/90 shadow-inner">
-                  <span className="font-medium text-primary">מחפש/ת: </span>
-                  {mentee.desired_job}
+      {/* שורה עליונה: שני עמודות באותו גובה; התקדמות מלאה מתחת */}
+      <div className="flex flex-col gap-6">
+        <div className="grid gap-6 md:grid-cols-2 md:items-stretch md:gap-8 lg:gap-10">
+          <section className="flex min-h-[240px] flex-col rounded-3xl border border-stone-200/90 bg-surface p-6 shadow-card md:min-h-[280px]">
+            <div className="flex flex-1 flex-col items-center justify-center gap-6 sm:flex-row sm:items-center sm:gap-8">
+              <PhotoUpload
+                entity="mentee"
+                entityId={mentee.id}
+                column="photo_url"
+                currentUrl={mentee.photo_url}
+                label="העלאת תמונה"
+                variant="profileHero"
+              />
+              <div className="flex min-w-0 flex-1 flex-col justify-center text-center sm:text-right">
+                <h1 className="text-3xl font-bold tracking-tight text-primary md:text-4xl">
+                  {mentee.name}
+                </h1>
+                <p className="mt-2 text-base text-primary/80">
+                  {mentee.age != null ? `גיל ${mentee.age}` : ""}
+                  {mentee.city
+                    ? `${mentee.age != null ? " · " : ""}${mentee.city}`
+                    : ""}
+                  {mentee.age == null && !mentee.city?.trim() ? "—" : ""}
                 </p>
-              )}
+                {mentee.desired_job?.trim() && (
+                  <p className="mt-4 rounded-2xl border border-stone-100 bg-warm-muted/60 px-4 py-3 text-right text-sm text-primary/90 shadow-inner">
+                    <span className="font-medium text-primary">מחפש/ת: </span>
+                    {mentee.desired_job}
+                  </p>
+                )}
+              </div>
             </div>
-          </div>
+          </section>
 
-          <div className="rounded-3xl border border-stone-200/90 bg-surface p-5 shadow-card">
-            <h2 className="mb-1 text-sm font-semibold text-primary">
-              התקדמות בתכנית
+          <aside className="flex min-h-[240px] flex-col rounded-3xl border border-stone-200/90 bg-surface p-6 shadow-card md:min-h-0">
+            <h2 className="mb-5 text-center text-sm font-semibold uppercase tracking-wide text-primary/80">
+              מנטור ופעולות
             </h2>
-            <p className="mb-4 text-xs text-muted-foreground">
-              עדכנו את השלב הנוכחי — פס ההתקדמות יתעדכן אוטומטית.
-            </p>
-            <MenteeStatusControl menteeId={mentee.id} current={mentee.status} />
-            <StatusBar current={mentee.status} />
-          </div>
+            <div className="flex min-h-0 flex-1 flex-col justify-between gap-5">
+              <div className="flex flex-1 flex-col justify-center">
+                <MentorSidebar
+                  menteeId={mentee.id}
+                  mentor={mentor}
+                  mentors={mentors}
+                />
+              </div>
+              <div className="border-t border-stone-100 pt-5">
+                <DeleteMenteeButton
+                  menteeId={mentee.id}
+                  menteeName={mentee.name}
+                />
+              </div>
+            </div>
+          </aside>
         </div>
 
-        <aside className="rounded-3xl border border-stone-200/90 bg-surface p-5 shadow-card">
-          <h2 className="mb-4 text-center text-sm font-semibold uppercase tracking-wide text-primary/80">
-            מנטור ופעולות
+        <div className="rounded-3xl border border-stone-200/90 bg-surface p-5 shadow-card">
+          <h2 className="mb-1 text-sm font-semibold text-primary">
+            התקדמות בתכנית
           </h2>
-          <div className="flex flex-col gap-4">
-            <MentorSidebar
-              menteeId={mentee.id}
-              mentor={mentor}
-              mentors={mentors}
-            />
-            <div className="border-t border-stone-100 pt-4">
-              <DeleteMenteeButton menteeId={mentee.id} menteeName={mentee.name} />
-            </div>
-          </div>
-        </aside>
+          <p className="mb-4 text-xs text-muted-foreground">
+            עדכנו את השלב הנוכחי — פס ההתקדמות יתעדכן אוטומטית.
+          </p>
+          <MenteeStatusControl menteeId={mentee.id} current={mentee.status} />
+          <StatusBar current={mentee.status} />
+        </div>
       </div>
 
       <MenteeProfileForm mentee={mentee} />

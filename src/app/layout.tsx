@@ -24,17 +24,17 @@ export default function RootLayout({
     <html lang="he" dir="rtl" className={heebo.variable}>
       <body className="min-h-screen bg-[#f7f2eb] font-sans antialiased">
         <header className="sticky top-0 z-50 border-b border-stone-200/80 bg-[#fffdf9]/95 shadow-md backdrop-blur-md">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5 sm:py-6">
             <Link
               href="/"
-              className="relative block h-[76px] w-[min(100%,400px)] min-w-[240px] shrink-0 transition-opacity hover:opacity-90 sm:h-[92px] sm:min-w-[300px]"
+              className="relative block h-[220px] w-[min(100%,min(92vw,720px))] min-w-[280px] shrink-0 transition-opacity hover:opacity-90 sm:h-[276px] sm:min-w-[360px] md:h-[300px] md:min-w-[420px]"
             >
               <Image
                 src="/brand/logo-nifgaey.png"
                 alt="קשרים"
                 fill
                 className="object-contain object-right"
-                sizes="(max-width: 640px) 280px, 400px"
+                sizes="(max-width: 640px) 90vw, (max-width: 1024px) 720px, 840px"
                 priority
               />
             </Link>

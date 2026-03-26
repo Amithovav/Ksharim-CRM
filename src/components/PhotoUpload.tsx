@@ -13,6 +13,8 @@ type Props = {
   column: "photo_url";
   currentUrl: string | null;
   label?: string;
+  /** Larger avatar + row alignment for mentee profile hero */
+  variant?: "default" | "profileHero";
 };
 
 export function PhotoUpload({
@@ -21,6 +23,7 @@ export function PhotoUpload({
   column,
   currentUrl,
   label = "העלאת תמונה",
+  variant = "default",
 }: Props) {
   const router = useRouter();
   const [uploading, setUploading] = useState(false);
@@ -72,24 +75,43 @@ export function PhotoUpload({
     router.refresh();
   }
 
+  const isHero = variant === "profileHero";
+  const avatarPx = isHero ? 160 : 112;
+
   return (
-    <div className="flex flex-col items-center gap-2">
-      <div className="relative h-28 w-28 overflow-hidden rounded-full border-2 border-slate-200 bg-muted">
+    <div
+      className={
+        isHero
+          ? "flex shrink-0 flex-col items-center gap-2 sm:items-start"
+          : "flex flex-col items-center gap-2"
+      }
+    >
+      <div
+        className={`relative shrink-0 overflow-hidden rounded-full border-2 border-stone-200 bg-muted ${
+          isHero ? "h-36 w-36 sm:h-40 sm:w-40" : "h-28 w-28"
+        }`}
+      >
         {currentUrl ? (
           <Image
             src={currentUrl}
             alt=""
             fill
             className="object-cover"
-            sizes="112px"
+            sizes={`${avatarPx}px`}
           />
         ) : (
-          <span className="flex h-full w-full items-center justify-center text-2xl text-primary/25">
+          <span
+            className={`flex h-full w-full items-center justify-center text-primary/25 ${isHero ? "text-4xl sm:text-5xl" : "text-2xl"}`}
+          >
             ?
           </span>
         )}
       </div>
-      <label className="cursor-pointer rounded-lg border border-slate-200 bg-surface px-3 py-1.5 text-sm font-medium text-primary shadow-sm transition hover:border-primary/20 hover:bg-muted">
+      <label
+        className={`cursor-pointer border border-stone-200/90 bg-surface px-3 py-1.5 text-sm font-medium text-primary shadow-sm transition hover:border-primary/20 hover:bg-warm-muted ${
+          isHero ? "rounded-xl" : "rounded-lg"
+        }`}
+      >
         {uploading ? "מעלה…" : label}
         <input
           type="file"
