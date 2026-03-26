@@ -132,13 +132,17 @@ export function MonthlyUpdateForm({
     resetToNewDefaults();
   }
 
+  const fieldClass =
+    "mt-1 w-full rounded-lg border border-[#e5e7eb] bg-white px-3 py-2 text-sm text-[#1e3a5f] shadow-sm focus:border-primary/30 focus:outline-none focus:ring-2 focus:ring-primary/10";
+  const labelSpanClass = "block mb-1 text-[13px] text-[#6b7280]";
+
   return (
     <form
       onSubmit={onSubmit}
-      className="grid gap-3 rounded-3xl border border-stone-200/90 bg-warm-muted/40 p-5 shadow-card"
+      className="grid gap-4 rounded-2xl border border-[#e5e7eb] bg-white p-6 shadow-soft"
     >
       {isEditing && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200/80 bg-amber-50/90 px-4 py-3 text-sm text-primary">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-[#1e3a5f]">
           <span>
             עורכים עדכון:{" "}
             {HEBREW_MONTH_NAMES[editingUpdate!.month] ?? editingUpdate!.month}{" "}
@@ -147,18 +151,19 @@ export function MonthlyUpdateForm({
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-xl border border-stone-200 bg-white px-3 py-1.5 font-medium transition hover:bg-warm-muted"
+            className="rounded-lg border border-[#e5e7eb] bg-white px-3 py-1.5 text-sm font-medium transition hover:bg-[#f5f3ef]"
           >
             ביטול עריכה
           </button>
         </div>
       )}
 
-      <div className="rounded-2xl border border-accent/25 bg-accent/5 p-4">
-        <label className="block text-sm font-medium text-primary">
+      {/* Call notes / transcript box */}
+      <div className="rounded-xl border border-[#c9a84c]/30 bg-[#fdf8ee] p-4">
+        <p className="text-sm font-semibold text-[#1e3a5f]">
           תמלול שיחה / הערות מהשיחה החודשית
-        </label>
-        <p className="mt-1 text-xs text-muted-foreground">
+        </p>
+        <p className="mt-1 text-xs text-[#6b7280]">
           תוויות מומלצות:{" "}
           <span className="font-mono text-[11px]">
             יעד:, משרה:, עבודה החודש:, חוזקות:, רקע:, הצלחות:, אתגרים: (קשיים
@@ -173,105 +178,110 @@ export function MonthlyUpdateForm({
           }}
           rows={5}
           placeholder="דוגמה:&#10;יעד: לסיים קורס&#10;משרה: שלחתי 5 קו״ח&#10;חוזקות: יוזם ופרואקטיבי&#10;אתגרים: חרדה לפני ראיונות"
-          className="mt-2 w-full rounded-2xl border border-stone-200 bg-surface px-3 py-2 text-sm text-primary shadow-sm"
+          className="mt-2 w-full rounded-lg border border-[#e5e7eb] bg-white px-3 py-2 text-sm text-[#1e3a5f] shadow-sm"
         />
         <button
           type="button"
           onClick={onExtractFromCall}
-          className="mt-2 rounded-xl border border-accent/50 bg-accent/15 px-4 py-2 text-sm font-semibold text-primary transition hover:bg-accent/25"
+          className="mt-3 rounded-lg bg-[#c9a84c] px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#b8963e]"
         >
           חלץ לשדות העדכון החודשי
         </button>
         {extractHint && (
-          <p className="mt-2 text-xs text-muted-foreground">{extractHint}</p>
+          <p className="mt-2 text-xs text-[#6b7280]">{extractHint}</p>
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {/* Month / Year selectors */}
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <label className="text-sm">
-          <span className="text-muted-foreground">חודש</span>
+          <span className={labelSpanClass}>חודש</span>
           <input
             type="number"
             min={1}
             max={12}
             value={month}
             onChange={(e) => setMonth(Number(e.target.value))}
-            className="mt-1 w-full rounded-2xl border border-stone-200 bg-surface px-3 py-2 text-primary shadow-sm"
+            className={fieldClass}
             required
           />
         </label>
         <label className="text-sm">
-          <span className="text-muted-foreground">שנה</span>
+          <span className={labelSpanClass}>שנה</span>
           <input
             type="number"
             min={2020}
             max={2100}
             value={year}
             onChange={(e) => setYear(Number(e.target.value))}
-            className="mt-1 w-full rounded-2xl border border-stone-200 bg-surface px-3 py-2 text-primary shadow-sm"
+            className={fieldClass}
             required
           />
         </label>
       </div>
+
       <label className="text-sm">
-        <span className="text-muted-foreground">יעד</span>
+        <span className={labelSpanClass}>יעד</span>
         <textarea
           value={goal}
           onChange={(e) => setGoal(e.target.value)}
           rows={2}
-          className="mt-1 w-full rounded-2xl border border-stone-200 bg-surface px-3 py-2 text-primary shadow-sm"
+          className={fieldClass}
         />
       </label>
       <label className="text-sm">
-        <span className="text-muted-foreground">משרה מבוקשת / חיפוש</span>
+        <span className={labelSpanClass}>משרה מבוקשת / חיפוש</span>
         <textarea
           value={jobSeeking}
           onChange={(e) => setJobSeeking(e.target.value)}
           rows={2}
-          className="mt-1 w-full rounded-2xl border border-stone-200 bg-surface px-3 py-2 text-primary shadow-sm"
+          className={fieldClass}
         />
       </label>
       <label className="text-sm">
-        <span className="text-muted-foreground">עבודה שבוצעה החודש</span>
+        <span className={labelSpanClass}>עבודה שבוצעה החודש</span>
         <textarea
           value={workDone}
           onChange={(e) => setWorkDone(e.target.value)}
           rows={2}
-          className="mt-1 w-full rounded-2xl border border-stone-200 bg-surface px-3 py-2 text-primary shadow-sm"
+          className={fieldClass}
         />
       </label>
       <label className="text-sm">
-        <span className="text-muted-foreground">הצלחות</span>
+        <span className={labelSpanClass}>הצלחות</span>
         <textarea
           value={successes}
           onChange={(e) => setSuccesses(e.target.value)}
           rows={2}
-          className="mt-1 w-full rounded-2xl border border-stone-200 bg-surface px-3 py-2 text-primary shadow-sm"
+          className={fieldClass}
         />
       </label>
       <label className="text-sm">
-        <span className="text-muted-foreground">אתגרים (קשיים בלבד)</span>
+        <span className={labelSpanClass}>אתגרים (קשיים בלבד)</span>
         <textarea
           value={challenges}
           onChange={(e) => setChallenges(e.target.value)}
           rows={2}
-          className="mt-1 w-full rounded-2xl border border-stone-200 bg-surface px-3 py-2 text-primary shadow-sm"
+          className={fieldClass}
         />
       </label>
       <label className="text-sm">
-        <span className="font-medium text-primary">הערות מנהל התכנית</span>
+        <span className="mb-1 block text-[13px] font-semibold text-[#1e3a5f]">
+          הערות מנהל התכנית
+        </span>
         <textarea
           value={managerNotes}
           onChange={(e) => setManagerNotes(e.target.value)}
           rows={3}
-          className="mt-1 w-full rounded-2xl border-2 border-primary/15 bg-surface px-3 py-2 text-primary shadow-sm"
+          className="mt-1 w-full rounded-lg border-2 border-primary/20 bg-white px-3 py-2 text-sm text-[#1e3a5f] shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/10"
         />
       </label>
+
       {error && <p className="text-sm text-red-600">{error}</p>}
       <button
         type="submit"
         disabled={loading}
-        className="rounded-2xl bg-primary py-3 font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90 disabled:opacity-50"
+        className="rounded-lg bg-primary py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-primary/90 disabled:opacity-50"
       >
         {loading
           ? "שומר…"

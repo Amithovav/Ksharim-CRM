@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { STATUS_LABELS, STATUS_ORDER } from "@/lib/constants";
 import type { MenteeStatus } from "@/types";
 
@@ -10,27 +11,59 @@ export function StatusBar({ current }: Props) {
 
   return (
     <div className="w-full">
-      <div className="flex flex-wrap gap-1 sm:gap-0 sm:justify-between">
+      {/* Desktop: horizontal pills with connecting lines */}
+      <div className="hidden items-center sm:flex">
         {STATUS_ORDER.map((key, i) => {
           const done = idx >= i;
           const active = idx === i;
           return (
-            <div
-              key={key}
-              className={`flex min-w-0 flex-1 flex-col items-center px-0.5 sm:px-1 ${
-                i < STATUS_ORDER.length - 1
-                  ? "sm:border-r sm:border-slate-200"
-                  : ""
-              }`}
-            >
+            <Fragment key={key}>
+              {i > 0 && (
+                <div
+                  className={`h-px flex-1 transition-colors ${
+                    done ? "bg-primary/30" : "bg-[#e5e7eb]"
+                  }`}
+                />
+              )}
               <div
-                className={`mb-1 h-2 w-full rounded-full transition-colors ${
-                  done ? "bg-accent" : "bg-primary/12"
-                } ${active ? "ring-2 ring-accent/80 ring-offset-2 ring-offset-white" : ""}`}
+                className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
+                  active
+                    ? "bg-[#c9a84c] font-bold text-white shadow-sm"
+                    : done
+                      ? "bg-[#1e3a5f] text-white"
+                      : "bg-[#f3f4f6] text-[#6b7280]"
+                }`}
+              >
+                {STATUS_LABELS[key]}
+              </div>
+            </Fragment>
+          );
+        })}
+      </div>
+
+      {/* Mobile: vertical stack */}
+      <div className="flex flex-col gap-2 sm:hidden">
+        {STATUS_ORDER.map((key, i) => {
+          const done = idx >= i;
+          const active = idx === i;
+          return (
+            <div key={key} className="flex items-center gap-3">
+              <div
+                className={`h-2.5 w-2.5 shrink-0 rounded-full ${
+                  active
+                    ? "bg-[#c9a84c]"
+                    : done
+                      ? "bg-[#1e3a5f]"
+                      : "bg-[#e5e7eb]"
+                }`}
               />
               <span
-                className={`text-center text-[10px] font-medium leading-tight sm:text-xs ${
-                  active ? "text-primary" : "text-primary/55"
+                className={`text-sm ${
+                  active
+                    ? "font-bold text-[#1e3a5f]"
+                    : done
+                      ? "text-[#1e3a5f]/80"
+                      : "text-[#6b7280]"
                 }`}
               >
                 {STATUS_LABELS[key]}

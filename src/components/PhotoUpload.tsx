@@ -79,12 +79,12 @@ export function PhotoUpload({
   }
 
   const isHero = variant === "profileHero";
-  const avatarPx = isHero ? 120 : 112;
+  const avatarPx = isHero ? 96 : 112;
 
   const avatar = (
     <div
-      className={`relative shrink-0 overflow-hidden rounded-full border-2 border-stone-200 bg-muted ${
-        isHero ? "h-[120px] w-[120px]" : "h-28 w-28"
+      className={`relative shrink-0 overflow-hidden rounded-full border-2 border-[#e5e7eb] bg-muted ${
+        isHero ? "h-24 w-24" : "h-28 w-28"
       }`}
     >
       {currentUrl ? (
@@ -107,8 +107,8 @@ export function PhotoUpload({
 
   const uploadLabel = (
     <label
-      className={`inline-flex cursor-pointer justify-center border border-stone-200/90 bg-surface px-4 py-2 text-sm font-medium text-primary shadow-sm transition hover:border-primary/20 hover:bg-warm-muted ${
-        isHero ? "rounded-xl" : "rounded-lg"
+      className={`inline-flex cursor-pointer justify-center border border-[#e5e7eb] bg-white px-3 py-1.5 text-sm font-medium text-primary shadow-sm transition hover:border-primary/20 hover:bg-[#f5f3ef] ${
+        isHero ? "rounded-lg" : "rounded-lg"
       }`}
     >
       {uploading ? "מעלה…" : label}
@@ -124,25 +124,23 @@ export function PhotoUpload({
 
   if (isHero && children != null) {
     return (
-      <div className="flex w-full min-w-0 shrink-0 flex-col items-stretch gap-4 text-right">
-        <div className="flex justify-end">{avatar}</div>
-        <div className="flex min-w-0 flex-col gap-1">{children}</div>
-        <div className="flex justify-end pt-1">{uploadLabel}</div>
-        {error && (
-          <p className="text-end text-xs text-red-600">{error}</p>
-        )}
+      <div className="flex w-full flex-col gap-2">
+        <div className="flex w-full items-center gap-5">
+          {/* In RTL: first element appears on the RIGHT — photo + upload button */}
+          <div className="flex shrink-0 flex-col items-end gap-2">
+            {avatar}
+            {uploadLabel}
+          </div>
+          {/* Text content appears on the LEFT in RTL */}
+          <div className="flex min-w-0 flex-1 flex-col gap-1">{children}</div>
+        </div>
+        {error && <p className="text-end text-xs text-red-600">{error}</p>}
       </div>
     );
   }
 
   return (
-    <div
-      className={
-        isHero
-          ? "flex shrink-0 flex-col items-center gap-2 sm:items-start"
-          : "flex flex-col items-center gap-2"
-      }
-    >
+    <div className="flex flex-col items-center gap-2">
       {avatar}
       {uploadLabel}
       {error && <p className="text-xs text-red-600">{error}</p>}

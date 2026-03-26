@@ -22,39 +22,39 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="he" dir="rtl" className={heebo.variable}>
-      <body className="min-h-screen bg-[#f7f2eb] font-sans antialiased">
-        <header className="sticky top-0 z-50 border-b border-stone-200/80 bg-[#fffdf9]/95 shadow-sm backdrop-blur-md">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <body className="min-h-screen bg-[#f5f3ef] font-sans antialiased">
+        <header className="sticky top-0 z-50 border-b border-[#e5e7eb] bg-white shadow-sm">
+          <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-4">
             <Link
               href="/"
-              className="relative block h-16 w-[min(100%,280px)] min-w-[160px] shrink-0 transition-opacity hover:opacity-90 sm:h-[72px] sm:min-w-[200px] md:h-20 md:w-[min(100%,320px)]"
+              className="relative block h-12 w-[min(100%,200px)] shrink-0 transition-opacity hover:opacity-90"
             >
               <Image
                 src="/brand/logo-nifgaey.png"
                 alt="קשרים"
                 fill
                 className="object-contain object-right"
-                sizes="(max-width: 640px) 240px, 320px"
+                sizes="200px"
                 priority
               />
             </Link>
-            <nav className="flex flex-wrap items-center gap-2 text-sm">
+            <nav className="flex items-center gap-2 text-sm">
               <Link
                 href="/mentees/new"
-                className="rounded-2xl bg-primary px-5 py-2.5 font-medium text-primary-foreground shadow-card transition hover:bg-primary/90"
+                className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-primary/90"
               >
                 מנטי חדש
               </Link>
               <Link
                 href="/mentors/new"
-                className="rounded-2xl border border-stone-200/90 bg-surface px-5 py-2.5 font-medium text-primary shadow-sm transition hover:border-primary/20 hover:bg-warm-muted"
+                className="rounded-lg border border-[#e5e7eb] bg-white px-4 py-2 text-sm font-medium text-primary shadow-sm transition hover:border-primary/20 hover:bg-[#f5f3ef]"
               >
                 מנטור חדש
               </Link>
             </nav>
           </div>
         </header>
-        <main className="mx-auto max-w-6xl px-4 py-8 md:py-10">{children}</main>
+        <main className="mx-auto max-w-[1200px] px-4 py-8 md:py-10">{children}</main>
       </body>
     </html>
   );

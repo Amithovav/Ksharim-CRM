@@ -49,86 +49,87 @@ export default async function MenteePage({ params }: PageProps) {
   const updates = (updatesData ?? []) as MonthlyUpdate[];
 
   return (
-    <div className="space-y-10">
-      <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+    <div className="space-y-6">
+      {/* Breadcrumb */}
+      <div className="flex flex-wrap items-center gap-2 text-sm text-[#6b7280]">
         <Link href="/" className="hover:text-primary hover:underline">
           דף הבית
         </Link>
-        <span className="text-stone-300">/</span>
-        <span className="text-primary">{mentee.name}</span>
+        <span className="text-[#d1d5db]">/</span>
+        <span className="font-medium text-primary">{mentee.name}</span>
       </div>
 
-      {/* שני עמודות תמיד מ־sm ומעלה (ללא md) — RTL: פריט ראשון = ימין = מנטי */}
-      <div className="flex flex-col gap-5">
-        <div className="grid w-full grid-cols-1 items-stretch gap-5 sm:grid-cols-2 sm:gap-6">
-          <section className="flex h-full min-h-0 min-w-0 flex-col rounded-2xl border border-stone-200/90 bg-surface p-5 shadow-soft md:p-6">
-            <PhotoUpload
-              entity="mentee"
-              entityId={mentee.id}
-              column="photo_url"
-              currentUrl={mentee.photo_url}
-              label="העלאת תמונה"
-              variant="profileHero"
-            >
-              <h1 className="text-2xl font-bold tracking-tight text-primary md:text-3xl">
-                {mentee.name}
-              </h1>
-              <p className="text-sm text-primary/80 md:text-base">
-                {mentee.age != null ? `גיל ${mentee.age}` : ""}
-                {mentee.city
-                  ? `${mentee.age != null ? " · " : ""}${mentee.city}`
-                  : ""}
-                {mentee.age == null && !mentee.city?.trim() ? "—" : ""}
+      {/* Hero grid — RTL: grid-cols-[2fr_1fr] → col1(2fr)=RIGHT(mentee), col2(1fr)=LEFT(mentor) */}
+      <div className="grid w-full grid-cols-1 items-stretch gap-6 sm:grid-cols-[2fr_1fr]">
+        {/* RIGHT card: mentee photo + info */}
+        <section className="flex h-full min-h-0 min-w-0 flex-col justify-center rounded-2xl border border-[#e5e7eb] bg-white p-6 shadow-soft">
+          <PhotoUpload
+            entity="mentee"
+            entityId={mentee.id}
+            column="photo_url"
+            currentUrl={mentee.photo_url}
+            label="העלאת תמונה"
+            variant="profileHero"
+          >
+            <h1 className="text-[28px] font-bold leading-tight text-[#1e3a5f]">
+              {mentee.name}
+            </h1>
+            <p className="text-base text-[#6b7280]">
+              {mentee.age != null ? `גיל ${mentee.age}` : ""}
+              {mentee.city
+                ? `${mentee.age != null ? " · " : ""}${mentee.city}`
+                : ""}
+              {mentee.age == null && !mentee.city?.trim() ? "—" : ""}
+            </p>
+            {mentee.desired_job?.trim() && (
+              <p className="mt-2 rounded-xl border border-[#e5e7eb] bg-[#f5f3ef] px-3 py-2 text-sm text-primary/90">
+                <span className="font-medium text-primary">מחפש/ת: </span>
+                {mentee.desired_job}
               </p>
-              {mentee.desired_job?.trim() && (
-                <p className="mt-2 rounded-xl border border-stone-100 bg-warm-muted/50 px-3 py-2 text-sm text-primary/90">
-                  <span className="font-medium text-primary">מחפש/ת: </span>
-                  {mentee.desired_job}
-                </p>
-              )}
-            </PhotoUpload>
-          </section>
+            )}
+          </PhotoUpload>
+        </section>
 
-          <aside className="flex h-full min-h-0 min-w-0 flex-col rounded-2xl border border-stone-200/90 bg-surface p-5 shadow-soft md:p-6">
-            <h2 className="mb-4 text-center text-xs font-semibold uppercase tracking-wide text-primary/75">
-              מנטור ופעולות
-            </h2>
-            <div className="flex min-h-0 flex-1 flex-col justify-between gap-5">
-              <div className="flex min-h-0 flex-1 flex-col justify-center">
-                <MentorSidebar
-                  menteeId={mentee.id}
-                  mentor={mentor}
-                  mentors={mentors}
-                />
-              </div>
-              <div className="mt-auto border-t border-stone-100 pt-5">
-                <DeleteMenteeButton
-                  menteeId={mentee.id}
-                  menteeName={mentee.name}
-                />
-              </div>
-            </div>
-          </aside>
-        </div>
-
-        <div className="rounded-2xl border border-stone-200/90 bg-surface p-4 shadow-soft sm:p-5">
-          <h2 className="mb-1 text-sm font-semibold text-primary">
-            התקדמות בתכנית
+        {/* LEFT card: mentor + actions */}
+        <aside className="flex h-full min-h-0 min-w-0 flex-col rounded-2xl border border-[#e5e7eb] bg-white p-6 shadow-soft">
+          <h2 className="mb-3 text-right text-lg font-bold text-[#1e3a5f]">
+            מנטור ופעולות
           </h2>
-          <p className="mb-4 text-xs text-muted-foreground">
-            עדכנו את השלב הנוכחי — פס ההתקדמות יתעדכן אוטומטית.
-          </p>
-          <MenteeStatusControl menteeId={mentee.id} current={mentee.status} />
-          <StatusBar current={mentee.status} />
-        </div>
+          <hr className="mb-4 border-[#e5e7eb]" />
+          <div className="flex min-h-0 flex-1 flex-col justify-between gap-4">
+            <div className="flex min-h-0 flex-1 flex-col">
+              <MentorSidebar
+                menteeId={mentee.id}
+                mentor={mentor}
+                mentors={mentors}
+              />
+            </div>
+            <div className="border-t border-[#e5e7eb] pt-4">
+              <DeleteMenteeButton
+                menteeId={mentee.id}
+                menteeName={mentee.name}
+              />
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      {/* Status bar card */}
+      <div className="rounded-2xl border border-[#e5e7eb] bg-white p-6 shadow-soft">
+        <h2 className="mb-1 text-xl font-bold text-[#1e3a5f]">
+          התקדמות בתכנית
+        </h2>
+        <p className="mb-4 text-sm text-[#6b7280]">
+          עדכנו את השלב הנוכחי — פס ההתקדמות יתעדכן אוטומטית.
+        </p>
+        <MenteeStatusControl menteeId={mentee.id} current={mentee.status} />
+        <StatusBar current={mentee.status} />
       </div>
 
       <MenteeProfileForm mentee={mentee} />
 
       <section className="space-y-4">
-        <h2 className="text-xl font-bold text-primary md:text-2xl">
-          עדכונים חודשיים
-        </h2>
+        <h2 className="text-xl font-bold text-[#1e3a5f]">עדכונים חודשיים</h2>
         <MonthlyUpdatesSection menteeId={mentee.id} updates={updates} />
       </section>
     </div>

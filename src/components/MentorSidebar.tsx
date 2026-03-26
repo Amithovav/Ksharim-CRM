@@ -38,10 +38,11 @@ export function MentorSidebar({ menteeId, mentor, mentors }: Props) {
     return (
       <div className="flex w-full flex-col gap-3">
         <MentorCard mentor={mentor} />
+        <hr className="border-[#e5e7eb]" />
         <button
           type="button"
           onClick={() => setEditing(true)}
-          className="w-full rounded-2xl border border-stone-200 bg-white px-4 py-3 text-sm font-semibold text-primary shadow-sm transition hover:border-primary/25 hover:bg-warm-muted"
+          className="w-full rounded-lg border border-[#e5e7eb] bg-white px-4 py-2.5 text-sm font-medium text-[#1e3a5f] shadow-sm transition hover:border-primary/25 hover:bg-[#f5f3ef]"
         >
           שינוי מנטור
         </button>
