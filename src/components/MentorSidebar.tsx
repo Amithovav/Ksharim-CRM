@@ -20,14 +20,14 @@ export function MentorSidebar({ menteeId, mentor, mentors }: Props) {
 
   if (!mentor) {
     return (
-      <div className="space-y-4">
+      <div className="flex w-full flex-col gap-4">
         <MentorAssignment
           menteeId={menteeId}
           currentMentorId={null}
           mentors={mentors}
           onSaved={() => setEditing(false)}
         />
-        <div className="rounded-xl border border-dashed border-slate-200 bg-muted/30 p-4 text-center text-sm text-muted-foreground">
+        <div className="rounded-2xl border border-dashed border-stone-200 bg-warm-muted/50 p-4 text-center text-sm text-muted-foreground">
           אין מנטור משויך — השתמשו בשיוך למעלה כשמתאים.
         </div>
       </div>
@@ -36,14 +36,12 @@ export function MentorSidebar({ menteeId, mentor, mentors }: Props) {
 
   if (!editing) {
     return (
-      <div className="flex flex-row items-start justify-between gap-4">
-        <div className="min-w-0 flex-1">
-          <MentorCard mentor={mentor} />
-        </div>
+      <div className="flex w-full flex-col gap-3">
+        <MentorCard mentor={mentor} />
         <button
           type="button"
           onClick={() => setEditing(true)}
-          className="shrink-0 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-primary shadow-sm transition hover:border-primary/30 hover:bg-muted"
+          className="w-full rounded-2xl border border-stone-200 bg-white px-4 py-3 text-sm font-semibold text-primary shadow-sm transition hover:border-primary/25 hover:bg-warm-muted"
         >
           שינוי מנטור
         </button>
@@ -52,7 +50,7 @@ export function MentorSidebar({ menteeId, mentor, mentors }: Props) {
   }
 
   return (
-    <div className="space-y-3">
+    <div className="flex w-full flex-col gap-3">
       <MentorAssignment
         menteeId={menteeId}
         currentMentorId={mentor.id}
@@ -62,7 +60,7 @@ export function MentorSidebar({ menteeId, mentor, mentors }: Props) {
       <button
         type="button"
         onClick={() => setEditing(false)}
-        className="text-sm text-muted-foreground underline-offset-2 hover:text-primary hover:underline"
+        className="self-start text-sm text-muted-foreground underline-offset-2 hover:text-primary hover:underline"
       >
         ביטול
       </button>

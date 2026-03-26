@@ -41,7 +41,7 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-10">
-      <section className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-surface shadow-card">
+      <section className="relative overflow-hidden rounded-3xl border border-stone-200/80 bg-surface shadow-card">
         <div className="relative min-h-[280px] md:min-h-[340px]">
           <Image
             src="/brand/hero-cover.png"
@@ -52,41 +52,30 @@ export default async function HomePage() {
             sizes="(max-width: 1152px) 100vw, 1152px"
           />
           <div
-            className="absolute inset-0 bg-gradient-to-b from-primary/45 via-primary/15 to-[#fafaf9]"
+            className="absolute inset-0 bg-gradient-to-b from-primary/45 via-primary/15 to-[#f7f2eb]"
             aria-hidden
           />
           <div
-            className="absolute inset-0 bg-gradient-to-l from-[#fafaf9]/90 via-[#fafaf9]/40 to-transparent"
+            className="absolute inset-0 bg-gradient-to-l from-[#f7f2eb]/92 via-[#f7f2eb]/45 to-transparent"
             aria-hidden
           />
           <div
-            className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#fafaf9] to-transparent"
+            className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#f7f2eb] to-transparent"
             aria-hidden
           />
           <div className="relative flex min-h-[280px] flex-col justify-end p-6 md:min-h-[340px] md:p-10">
             <div className="max-w-2xl text-right">
-              <div className="mb-4 flex flex-col items-end gap-4 sm:flex-row sm:items-center">
-                <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl shadow-md ring-2 ring-primary/20">
-                  <Image
-                    src="/brand/logo-icon.png"
-                    alt=""
-                    fill
-                    className="object-cover"
-                    sizes="56px"
-                  />
-                </span>
-                <div className="w-full rounded-2xl border border-slate-200/80 bg-[#fafaf9]/95 px-5 py-4 shadow-lg backdrop-blur-sm md:px-6 md:py-5">
-                  <h1 className="text-balance text-3xl font-bold leading-tight text-primary md:text-4xl">
-                    תכנית המנטורינג לנכי צה״ל
-                  </h1>
-                  <p className="mt-2 max-w-xl text-pretty text-sm leading-relaxed text-primary/80 md:text-base">
-                    כאן נארגן את הליווי — בקצב אנושי, עם מקום לשיחה ולצמיחה.
-                  </p>
-                </div>
+              <div className="mb-5 w-full rounded-3xl border border-stone-200/70 bg-[#fffdf9]/95 px-5 py-5 shadow-card backdrop-blur-sm md:px-7 md:py-6">
+                <h1 className="text-balance text-3xl font-bold leading-tight text-primary md:text-4xl">
+                  תכנית המנטורינג לנכי צה״ל
+                </h1>
+                <p className="mt-3 max-w-xl text-pretty text-sm leading-relaxed text-primary/80 md:text-base">
+                  כאן נארגן את הליווי — בקצב אנושי, עם מקום לשיחה ולצמיחה.
+                </p>
               </div>
               <Link
                 href="/mentees/new"
-                className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground shadow-md transition hover:bg-accent/90"
+                className="inline-flex items-center gap-2 rounded-2xl bg-accent px-6 py-3.5 text-sm font-semibold text-accent-foreground shadow-card transition hover:bg-accent/90"
               >
                 הוספת מנטי חדש
               </Link>
@@ -104,7 +93,7 @@ export default async function HomePage() {
           </p>
         ))}
 
-      <section className="rounded-2xl border border-slate-200/90 bg-surface p-5 shadow-soft md:p-6">
+      <section className="rounded-3xl border border-stone-200/90 bg-surface p-5 shadow-card md:p-6">
         <h2 className="mb-6 text-center text-lg font-semibold text-primary md:text-xl">
           מנטיים לפי מחזור
         </h2>

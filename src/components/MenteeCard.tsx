@@ -19,7 +19,7 @@ export function MenteeCard({ mentee }: Props) {
   return (
     <Link
       href={`/mentees/${mentee.id}`}
-      className="block rounded-xl border border-slate-200 bg-surface p-4 shadow-soft transition hover:border-accent/40 hover:shadow-card"
+      className="block rounded-3xl border border-stone-200/90 bg-surface p-4 shadow-card transition hover:border-accent/45 hover:shadow-lg"
     >
       <p className="text-lg font-semibold text-primary">{mentee.name}</p>
       <dl className="mt-2 grid grid-cols-2 gap-2 text-sm text-primary/80">

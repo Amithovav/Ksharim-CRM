@@ -11,8 +11,9 @@ export type ParsedSummary = {
 const INTAKE_STOP =
   "רקע|השכלה|ניסיון|יעד|סוג\\s*יעד|שם|גיל|עיר|משרה|מחפש|חיפוש|education|background|work";
 
+/** Stops at next labeled line — includes חוזקות/רקע so they don’t bleed into אתגרים */
 const MONTHLY_STOP =
-  "יעד|משרה|חיפוש|עבודה|הצלחות|אתגרים|הערות|מנהל|סיכום";
+  "יעד|מטרה|משרה|חיפוש|עבודה|הצלחות|חוזקות|נקודות\\s*חוזק|אתגרים|קושי|הערות|מנהל|סיכום|רקע";
 
 function matchUntilLabel(text: string, label: string, stop: string): string | undefined {
   const re = new RegExp(
@@ -21,6 +22,31 @@ function matchUntilLabel(text: string, label: string, stop: string): string | un
   );
   const m = text.match(re);
   return m?.[1]?.trim() || undefined;
+}
+
+function mergeTextField(
+  existing: string | undefined,
+  addition: string
+): string {
+  const a = addition.trim();
+  if (!a) return existing?.trim() ?? "";
+  if (!existing?.trim()) return a;
+  if (existing.includes(a)) return existing.trim();
+  return `${existing.trim()}\n${a}`;
+}
+
+/**
+ * Personality / strengths / proactivity — not obstacles (אתגרים).
+ * If this matches labeled "אתגרים" content, we move it to הצלחות.
+ */
+function isStrengthOrTraitNotChallenge(s: string): boolean {
+  const lower = s.trim().toLowerCase();
+  if (!lower) return false;
+  const trait =
+    /יוזמ|יוזמת|פרואקט|פרואקטיב|אנרגטי|אנרגטית|מוטיבציה|חריץ|חרוצ|אחריות|איכפת|חברותי|חברותית|חיובי|חיובית|חדשנ|יצירתי|יצירתית|עצמאי|עצמאית|מהיר|מהירה|למידה|מקצועי|מקצועית|סקרנ|ממושמע|ממושמעת|משקיע|נחוש|נחושה|מחויב|מחויבת|אמין|אמינה|גמיש|גמישה|יוזמה|יוזמות|פרואקטיביות/i;
+  const challenge =
+    /קושי|קשה|בעיה|חסם|חרדה|לחץ|מתח|נכשל|כשלון|דחייה|מצוקה|תסכול|מתסכל|לא\s*מצליח|קושי\s*ב|חוסר|מוגבל|בעיית|מכשול|קושיי/i;
+  return trait.test(lower) && !challenge.test(lower);
 }
 
 function detectGoalType(text: string): GoalType | undefined {
@@ -132,6 +158,14 @@ export type ParsedMonthlyFields = {
   manager_notes?: string;
 };
 
+function reclassifyMonthlyChallenges(out: ParsedMonthlyFields): void {
+  const ch = out.challenges?.trim();
+  if (ch && isStrengthOrTraitNotChallenge(ch)) {
+    out.successes = mergeTextField(out.successes, ch);
+    delete out.challenges;
+  }
+}
+
 /**
  * חילוץ לעדכון חודשי מתמלול — תוויות מומלצות: יעד:, משרה:, עבודה החודש:, הצלחות:, אתגרים:, הערות מנהל:
  */
@@ -159,17 +193,29 @@ export function parseMonthlyTranscript(raw: string): ParsedMonthlyFields {
     matchUntilLabel(text, "בוצע", MONTHLY_STOP);
   if (w) out.work_done = w;
 
+  const strengths =
+    matchUntilLabel(text, "חוזקות", MONTHLY_STOP) ??
+    matchUntilLabel(text, "נקודות חוזק", MONTHLY_STOP);
+  if (strengths) out.successes = mergeTextField(out.successes, strengths);
+
+  const monthlyBg = matchUntilLabel(text, "רקע", MONTHLY_STOP);
+  if (monthlyBg) out.successes = mergeTextField(out.successes, monthlyBg);
+
   const s = matchUntilLabel(text, "הצלחות", MONTHLY_STOP);
-  if (s) out.successes = s;
+  if (s) out.successes = mergeTextField(out.successes, s);
 
   const c = matchUntilLabel(text, "אתגרים", MONTHLY_STOP);
   if (c) out.challenges = c;
 
   const m =
+    matchUntilLabel(text, "הערות מנהל התכנית", MONTHLY_STOP) ??
     matchUntilLabel(text, "הערות מנהל", MONTHLY_STOP) ??
+    matchUntilLabel(text, "מנהל התכנית", MONTHLY_STOP) ??
     matchUntilLabel(text, "מנהל", MONTHLY_STOP) ??
     matchUntilLabel(text, "הערות", MONTHLY_STOP);
   if (m) out.manager_notes = m;
+
+  reclassifyMonthlyChallenges(out);
 
   if (
     !out.goal &&
@@ -184,8 +230,15 @@ export function parseMonthlyTranscript(raw: string): ParsedMonthlyFields {
     if (parts[1]) out.job_seeking = parts[1];
     if (parts[2]) out.work_done = parts[2];
     if (parts[3]) out.successes = parts[3];
-    if (parts[4]) out.challenges = parts[4];
+    if (parts[4]) {
+      if (isStrengthOrTraitNotChallenge(parts[4])) {
+        out.successes = mergeTextField(out.successes, parts[4]);
+      } else {
+        out.challenges = parts[4];
+      }
+    }
     if (parts[5]) out.manager_notes = parts[5];
+    reclassifyMonthlyChallenges(out);
   }
 
   return out;

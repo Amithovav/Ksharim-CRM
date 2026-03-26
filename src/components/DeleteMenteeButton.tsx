@@ -7,9 +7,14 @@ import { createClient } from "@/lib/supabase";
 type Props = {
   menteeId: string;
   menteeName: string;
+  className?: string;
 };
 
-export function DeleteMenteeButton({ menteeId, menteeName }: Props) {
+export function DeleteMenteeButton({
+  menteeId,
+  menteeName,
+  className = "",
+}: Props) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
 
@@ -38,7 +43,7 @@ export function DeleteMenteeButton({ menteeId, menteeName }: Props) {
       type="button"
       onClick={onDelete}
       disabled={busy}
-      className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-800 transition hover:bg-red-100 disabled:opacity-50"
+      className={`w-full rounded-2xl border border-red-200/90 bg-red-50 px-4 py-3 text-sm font-semibold text-red-900 shadow-sm transition hover:bg-red-100 disabled:opacity-50 sm:w-auto ${className}`}
     >
       {busy ? "מוחק…" : "מחיקת מנטי"}
     </button>

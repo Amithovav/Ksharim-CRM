@@ -10,7 +10,7 @@ export function MentorCard({ mentor }: Props) {
   return (
     <Link
       href={`/mentors/${mentor.id}`}
-      className="flex items-center gap-3 rounded-xl border border-slate-200 bg-surface p-3 shadow-soft transition hover:border-accent/40"
+      className="flex items-center gap-3 rounded-2xl border border-stone-200/90 bg-surface p-4 shadow-card transition hover:border-accent/50"
     >
       <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-muted">
         {mentor.photo_url ? (

@@ -4,8 +4,7 @@ import { DeleteMenteeButton } from "@/components/DeleteMenteeButton";
 import { MentorSidebar } from "@/components/MentorSidebar";
 import { MenteeProfileForm } from "@/components/MenteeProfileForm";
 import { MenteeStatusControl } from "@/components/MenteeStatusControl";
-import { MonthlyUpdateForm } from "@/components/MonthlyUpdateForm";
-import { MonthlyUpdateGrid } from "@/components/MonthlyUpdateGrid";
+import { MonthlyUpdatesSection } from "@/components/MonthlyUpdatesSection";
 import { PhotoUpload } from "@/components/PhotoUpload";
 import { StatusBar } from "@/components/StatusBar";
 import { createServerSupabaseClient } from "@/lib/supabase-server";
@@ -51,15 +50,12 @@ export default async function MenteePage({ params }: PageProps) {
 
   return (
     <div className="space-y-10">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-          <Link href="/" className="hover:text-primary hover:underline">
-            דף הבית
-          </Link>
-          <span className="text-slate-300">/</span>
-          <span className="text-primary">{mentee.name}</span>
-        </div>
-        <DeleteMenteeButton menteeId={mentee.id} menteeName={mentee.name} />
+      <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+        <Link href="/" className="hover:text-primary hover:underline">
+          דף הבית
+        </Link>
+        <span className="text-stone-300">/</span>
+        <span className="text-primary">{mentee.name}</span>
       </div>
 
       {/* RTL: עמודה ראשונה = ימין = מנטי; שנייה = שמאל = מנטור */}
@@ -82,7 +78,7 @@ export default async function MenteePage({ params }: PageProps) {
                 {mentee.city ? ` · ${mentee.city}` : ""}
               </p>
               {mentee.desired_job?.trim() && (
-                <p className="mt-3 rounded-lg border border-slate-100 bg-muted/50 px-3 py-2 text-sm text-primary/90">
+                <p className="mt-3 rounded-2xl border border-stone-100 bg-warm-muted/60 px-4 py-3 text-sm text-primary/90 shadow-inner">
                   <span className="font-medium text-primary">מחפש/ת: </span>
                   {mentee.desired_job}
                 </p>
@@ -90,7 +86,7 @@ export default async function MenteePage({ params }: PageProps) {
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200/90 bg-surface p-5 shadow-soft">
+          <div className="rounded-3xl border border-stone-200/90 bg-surface p-5 shadow-card">
             <h2 className="mb-1 text-sm font-semibold text-primary">
               התקדמות בתכנית
             </h2>
@@ -102,13 +98,21 @@ export default async function MenteePage({ params }: PageProps) {
           </div>
         </div>
 
-        <div>
-          <MentorSidebar
-            menteeId={mentee.id}
-            mentor={mentor}
-            mentors={mentors}
-          />
-        </div>
+        <aside className="rounded-3xl border border-stone-200/90 bg-surface p-5 shadow-card">
+          <h2 className="mb-4 text-center text-sm font-semibold uppercase tracking-wide text-primary/80">
+            מנטור ופעולות
+          </h2>
+          <div className="flex flex-col gap-4">
+            <MentorSidebar
+              menteeId={mentee.id}
+              mentor={mentor}
+              mentors={mentors}
+            />
+            <div className="border-t border-stone-100 pt-4">
+              <DeleteMenteeButton menteeId={mentee.id} menteeName={mentee.name} />
+            </div>
+          </div>
+        </aside>
       </div>
 
       <MenteeProfileForm mentee={mentee} />
@@ -117,8 +121,7 @@ export default async function MenteePage({ params }: PageProps) {
         <h2 className="text-xl font-bold text-primary md:text-2xl">
           עדכונים חודשיים
         </h2>
-        <MonthlyUpdateForm menteeId={mentee.id} />
-        <MonthlyUpdateGrid updates={updates} />
+        <MonthlyUpdatesSection menteeId={mentee.id} updates={updates} />
       </section>
     </div>
   );

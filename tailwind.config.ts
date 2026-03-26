@@ -22,15 +22,18 @@ const config: Config = {
           DEFAULT: "#c9a84c",
           foreground: "#1e3a5f",
         },
-        surface: "#ffffff",
+        surface: "#fffdf9",
         muted: {
-          DEFAULT: "#f4f4f5",
+          DEFAULT: "#ede8e0",
           foreground: "#64748b",
+        },
+        warm: {
+          muted: "#f0e8de",
         },
       },
       boxShadow: {
-        soft: "0 1px 3px rgba(30, 58, 95, 0.06), 0 4px 24px rgba(30, 58, 95, 0.04)",
-        card: "0 1px 2px rgba(30, 58, 95, 0.04), 0 8px 32px rgba(30, 58, 95, 0.06)",
+        soft: "0 2px 8px rgba(45, 36, 24, 0.06), 0 12px 40px rgba(30, 58, 95, 0.05)",
+        card: "0 4px 14px rgba(45, 36, 24, 0.07), 0 2px 6px rgba(30, 58, 95, 0.04)",
       },
     },
   },

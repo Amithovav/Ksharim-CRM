@@ -20,6 +20,7 @@ export type Mentor = {
   name: string;
   bio: string | null;
   background: string | null;
+  mentor_experience?: string | null;
   photo_url: string | null;
   linkedin_url: string | null;
   created_at: string;
@@ -37,6 +38,7 @@ export type Mentee = {
   work_experience: string | null;
   goal_type: GoalType | null;
   desired_job?: string | null;
+  profile_goal?: string | null;
   raw_summary: string | null;
   photo_url: string | null;
   status: MenteeStatus | null;

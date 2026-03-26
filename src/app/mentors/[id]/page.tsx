@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MenteeCard } from "@/components/MenteeCard";
+import { MentorProfileForm } from "@/components/MentorProfileForm";
 import { PhotoUpload } from "@/components/PhotoUpload";
 import { createServerSupabaseClient } from "@/lib/supabase-server";
 import type { Mentee, MenteeRow, Mentor } from "@/types";
@@ -35,7 +36,10 @@ export default async function MentorPage({ params }: PageProps) {
 
   return (
     <div className="space-y-8">
-      <Link href="/" className="text-sm text-muted-foreground hover:text-primary hover:underline">
+      <Link
+        href="/"
+        className="text-sm text-muted-foreground hover:text-primary hover:underline"
+      >
         דף הבית
       </Link>
 
@@ -51,30 +55,7 @@ export default async function MentorPage({ params }: PageProps) {
           <h1 className="text-3xl font-bold tracking-tight text-primary md:text-4xl">
             {mentor.name}
           </h1>
-          {mentor.linkedin_url && (
-            <a
-              href={mentor.linkedin_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 inline-block text-sm font-medium text-accent underline-offset-2 hover:underline"
-            >
-              פרופיל בלינקדאין
-            </a>
-          )}
-          {mentor.background && (
-            <section className="mt-6">
-              <h2 className="text-sm font-semibold text-muted-foreground">רקע</h2>
-              <p className="mt-1 whitespace-pre-wrap text-primary">
-                {mentor.background}
-              </p>
-            </section>
-          )}
-          {mentor.bio && (
-            <section className="mt-6">
-              <h2 className="text-sm font-semibold text-muted-foreground">אודות</h2>
-              <p className="mt-1 whitespace-pre-wrap text-primary">{mentor.bio}</p>
-            </section>
-          )}
+          <MentorProfileForm mentor={mentor} />
         </div>
       </div>
 

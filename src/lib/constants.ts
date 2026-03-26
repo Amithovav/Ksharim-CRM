@@ -1,5 +1,22 @@
 import type { GoalType, MenteeStatus } from "@/types";
 
+/** אינדקס 1–12 */
+export const HEBREW_MONTH_NAMES = [
+  "",
+  "ינואר",
+  "פברואר",
+  "מרץ",
+  "אפריל",
+  "מאי",
+  "יוני",
+  "יולי",
+  "אוגוסט",
+  "ספטמבר",
+  "אוקטובר",
+  "נובמבר",
+  "דצמבר",
+];
+
 export const STATUS_ORDER: MenteeStatus[] = [
   "phone_screen",
   "zoom_interview",

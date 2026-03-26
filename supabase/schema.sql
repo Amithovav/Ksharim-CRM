@@ -11,6 +11,7 @@ CREATE TABLE mentors (
   name text NOT NULL,
   bio text,
   background text,
+  mentor_experience text,
   photo_url text,
   linkedin_url text,
   created_at timestamptz DEFAULT now()
@@ -28,6 +29,7 @@ CREATE TABLE mentees (
   work_experience text,
   goal_type text CHECK (goal_type IN ('job', 'self_employed', 'career_change')),
   desired_job text,
+  profile_goal text,
   raw_summary text,
   photo_url text,
   status text DEFAULT 'phone_screen' CHECK (status IN (

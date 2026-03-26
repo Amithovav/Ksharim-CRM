@@ -9,6 +9,7 @@ export function NewMentorForm() {
   const [name, setName] = useState("");
   const [bio, setBio] = useState("");
   const [background, setBackground] = useState("");
+  const [mentorExperience, setMentorExperience] = useState("");
   const [linkedinUrl, setLinkedinUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -28,6 +29,7 @@ export function NewMentorForm() {
         name: name.trim(),
         bio: bio || null,
         background: background || null,
+        mentor_experience: mentorExperience || null,
         linkedin_url: linkedinUrl || null,
       })
       .select("id")
@@ -76,6 +78,17 @@ export function NewMentorForm() {
           value={bio}
           onChange={(e) => setBio(e.target.value)}
           rows={4}
+          className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-primary shadow-sm"
+        />
+      </label>
+
+      <label className="block text-sm">
+        <span className="text-muted-foreground">ניסיון כמנטור</span>
+        <textarea
+          value={mentorExperience}
+          onChange={(e) => setMentorExperience(e.target.value)}
+          rows={4}
+          placeholder="תאר את ניסיונך כמנטור, תחומי התמחות, גישה לליווי..."
           className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-primary shadow-sm"
         />
       </label>
