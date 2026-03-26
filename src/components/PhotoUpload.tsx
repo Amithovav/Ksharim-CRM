@@ -76,7 +76,7 @@ export function PhotoUpload({
   }
 
   const isHero = variant === "profileHero";
-  const avatarPx = isHero ? 160 : 112;
+  const avatarPx = isHero ? 144 : 112;
 
   return (
     <div
@@ -88,7 +88,7 @@ export function PhotoUpload({
     >
       <div
         className={`relative shrink-0 overflow-hidden rounded-full border-2 border-stone-200 bg-muted ${
-          isHero ? "h-36 w-36 sm:h-40 sm:w-40" : "h-28 w-28"
+          isHero ? "h-32 w-32 sm:h-36 sm:w-36" : "h-28 w-28"
         }`}
       >
         {currentUrl ? (
@@ -101,7 +101,7 @@ export function PhotoUpload({
           />
         ) : (
           <span
-            className={`flex h-full w-full items-center justify-center text-primary/25 ${isHero ? "text-4xl sm:text-5xl" : "text-2xl"}`}
+            className={`flex h-full w-full items-center justify-center text-primary/25 ${isHero ? "text-3xl sm:text-4xl" : "text-2xl"}`}
           >
             ?
           </span>

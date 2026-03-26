@@ -59,10 +59,10 @@ export default async function MenteePage({ params }: PageProps) {
       </div>
 
       {/* שורה עליונה: שני עמודות באותו גובה; התקדמות מלאה מתחת */}
-      <div className="flex flex-col gap-6">
-        <div className="grid gap-6 md:grid-cols-2 md:items-stretch md:gap-8 lg:gap-10">
-          <section className="flex min-h-[240px] flex-col rounded-3xl border border-stone-200/90 bg-surface p-6 shadow-card md:min-h-[280px]">
-            <div className="flex flex-1 flex-col items-center justify-center gap-6 sm:flex-row sm:items-center sm:gap-8">
+      <div className="flex flex-col gap-5">
+        <div className="grid gap-4 md:grid-cols-2 md:items-stretch md:gap-6">
+          <section className="flex h-full min-h-0 flex-col rounded-2xl border border-stone-200/90 bg-surface p-4 shadow-soft sm:p-5">
+            <div className="flex flex-1 flex-col items-center gap-4 sm:flex-row sm:items-center sm:gap-5">
               <PhotoUpload
                 entity="mentee"
                 entityId={mentee.id}
@@ -71,11 +71,11 @@ export default async function MenteePage({ params }: PageProps) {
                 label="העלאת תמונה"
                 variant="profileHero"
               />
-              <div className="flex min-w-0 flex-1 flex-col justify-center text-center sm:text-right">
-                <h1 className="text-3xl font-bold tracking-tight text-primary md:text-4xl">
+              <div className="flex min-w-0 flex-1 flex-col text-center sm:text-right">
+                <h1 className="text-2xl font-bold tracking-tight text-primary sm:text-3xl">
                   {mentee.name}
                 </h1>
-                <p className="mt-2 text-base text-primary/80">
+                <p className="mt-1.5 text-sm text-primary/80 sm:text-base">
                   {mentee.age != null ? `גיל ${mentee.age}` : ""}
                   {mentee.city
                     ? `${mentee.age != null ? " · " : ""}${mentee.city}`
@@ -83,7 +83,7 @@ export default async function MenteePage({ params }: PageProps) {
                   {mentee.age == null && !mentee.city?.trim() ? "—" : ""}
                 </p>
                 {mentee.desired_job?.trim() && (
-                  <p className="mt-4 rounded-2xl border border-stone-100 bg-warm-muted/60 px-4 py-3 text-right text-sm text-primary/90 shadow-inner">
+                  <p className="mt-3 rounded-xl border border-stone-100 bg-warm-muted/50 px-3 py-2 text-right text-sm text-primary/90">
                     <span className="font-medium text-primary">מחפש/ת: </span>
                     {mentee.desired_job}
                   </p>
@@ -92,19 +92,19 @@ export default async function MenteePage({ params }: PageProps) {
             </div>
           </section>
 
-          <aside className="flex min-h-[240px] flex-col rounded-3xl border border-stone-200/90 bg-surface p-6 shadow-card md:min-h-0">
-            <h2 className="mb-5 text-center text-sm font-semibold uppercase tracking-wide text-primary/80">
+          <aside className="flex h-full min-h-0 flex-col rounded-2xl border border-stone-200/90 bg-surface p-4 shadow-soft sm:p-5">
+            <h2 className="mb-3 text-center text-xs font-semibold uppercase tracking-wide text-primary/75">
               מנטור ופעולות
             </h2>
-            <div className="flex min-h-0 flex-1 flex-col justify-between gap-5">
-              <div className="flex flex-1 flex-col justify-center">
+            <div className="flex min-h-0 flex-1 flex-col justify-between gap-4">
+              <div className="flex min-h-0 flex-1 flex-col justify-center">
                 <MentorSidebar
                   menteeId={mentee.id}
                   mentor={mentor}
                   mentors={mentors}
                 />
               </div>
-              <div className="border-t border-stone-100 pt-5">
+              <div className="border-t border-stone-100 pt-4">
                 <DeleteMenteeButton
                   menteeId={mentee.id}
                   menteeName={mentee.name}
@@ -114,7 +114,7 @@ export default async function MenteePage({ params }: PageProps) {
           </aside>
         </div>
 
-        <div className="rounded-3xl border border-stone-200/90 bg-surface p-5 shadow-card">
+        <div className="rounded-2xl border border-stone-200/90 bg-surface p-4 shadow-soft sm:p-5">
           <h2 className="mb-1 text-sm font-semibold text-primary">
             התקדמות בתכנית
           </h2>

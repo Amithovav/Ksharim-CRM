@@ -43,7 +43,7 @@ export function DeleteMenteeButton({
       type="button"
       onClick={onDelete}
       disabled={busy}
-      className={`w-full rounded-2xl border border-red-200/90 bg-red-50 px-4 py-3 text-sm font-semibold text-red-900 shadow-sm transition hover:bg-red-100 disabled:opacity-50 sm:w-auto ${className}`}
+      className={`w-full rounded-xl border border-red-200/90 bg-red-50 px-3 py-2.5 text-sm font-semibold text-red-900 shadow-sm transition hover:bg-red-100 disabled:opacity-50 ${className}`}
     >
       {busy ? "מוחק…" : "מחיקת מנטי"}
     </button>

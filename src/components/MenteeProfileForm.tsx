@@ -21,8 +21,8 @@ function ReadBlock({
   if (!v) return null;
   return (
     <div>
-      <dt className="text-sm font-medium text-muted-foreground">{label}</dt>
-      <dd className="mt-1 whitespace-pre-wrap text-primary">{v}</dd>
+      <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
+      <dd className="mt-0.5 whitespace-pre-wrap text-sm text-primary">{v}</dd>
     </div>
   );
 }
@@ -136,10 +136,10 @@ export function MenteeProfileForm({ mentee }: Props) {
     "mt-1 w-full rounded-2xl border border-stone-200/90 bg-white px-3 py-2 text-primary shadow-sm";
 
   return (
-    <div className="space-y-6">
-      <section className="rounded-3xl border border-stone-200/90 bg-surface p-5 shadow-card">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
-          <h3 className="text-lg font-semibold text-primary">פרטי קשר</h3>
+    <div className="mx-auto w-full max-w-3xl space-y-4">
+      <section className="rounded-2xl border border-stone-200/90 bg-surface p-4 shadow-soft">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-2.5">
+          <h3 className="text-base font-semibold text-primary">פרטי קשר</h3>
           {!contactOpen && (
             <button
               type="button"
@@ -147,14 +147,14 @@ export function MenteeProfileForm({ mentee }: Props) {
                 setMsg(null);
                 setContactOpen(true);
               }}
-              className="rounded-xl border border-stone-200 bg-white px-4 py-2 text-sm font-medium text-primary shadow-sm transition hover:border-primary/20 hover:bg-warm-muted"
+              className="rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm font-medium text-primary shadow-sm transition hover:border-primary/20 hover:bg-warm-muted"
             >
               עריכה
             </button>
           )}
         </div>
         {contactOpen ? (
-          <form onSubmit={onSaveContact} className="mt-4 space-y-4">
+          <form onSubmit={onSaveContact} className="mt-3 space-y-3">
             <label className="block text-sm">
               <span className="text-muted-foreground">שם מלא</span>
               <input
@@ -205,7 +205,7 @@ export function MenteeProfileForm({ mentee }: Props) {
             </div>
           </form>
         ) : (
-          <dl className="mt-4 space-y-3">
+          <dl className="mt-3 space-y-2">
             <ReadBlock label="שם" value={mentee.name} />
             <ReadBlock
               label="גיל"
@@ -216,9 +216,9 @@ export function MenteeProfileForm({ mentee }: Props) {
         )}
       </section>
 
-      <section className="rounded-3xl border border-stone-200/90 bg-surface p-5 shadow-card">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
-          <h3 className="text-lg font-semibold text-primary">פרטי פרופיל</h3>
+      <section className="rounded-2xl border border-stone-200/90 bg-surface p-4 shadow-soft">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-2.5">
+          <h3 className="text-base font-semibold text-primary">פרטי פרופיל</h3>
           {!profileOpen && (
             <button
               type="button"
@@ -226,14 +226,14 @@ export function MenteeProfileForm({ mentee }: Props) {
                 setMsg(null);
                 setProfileOpen(true);
               }}
-              className="rounded-xl border border-stone-200 bg-white px-4 py-2 text-sm font-medium text-primary shadow-sm transition hover:border-primary/20 hover:bg-warm-muted"
+              className="rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm font-medium text-primary shadow-sm transition hover:border-primary/20 hover:bg-warm-muted"
             >
               עריכה
             </button>
           )}
         </div>
         {profileOpen ? (
-          <form onSubmit={onSaveProfile} className="mt-4 space-y-4">
+          <form onSubmit={onSaveProfile} className="mt-3 space-y-3">
             <p className="text-xs text-muted-foreground">
               הנתונים נשמרים מהשיחה הראשונה; כאן אפשר לעדכן ולדייק.
             </p>
@@ -322,7 +322,7 @@ export function MenteeProfileForm({ mentee }: Props) {
             </div>
           </form>
         ) : (
-          <dl className="mt-4 space-y-3">
+          <dl className="mt-3 space-y-2">
             <ReadBlock label="איזה משרה מחפש/ת?" value={mentee.desired_job} />
             <ReadBlock label="רקע" value={mentee.background} />
             <ReadBlock label="השכלה" value={mentee.education} />
@@ -333,10 +333,10 @@ export function MenteeProfileForm({ mentee }: Props) {
             </p>
             {goalLabel && (
               <div>
-                <dt className="text-sm font-medium text-muted-foreground">
+                <dt className="text-xs font-medium text-muted-foreground">
                   סוג יעד
                 </dt>
-                <dd className="mt-1 text-primary">{goalLabel}</dd>
+                <dd className="mt-0.5 text-sm text-primary">{goalLabel}</dd>
               </div>
             )}
           </dl>
